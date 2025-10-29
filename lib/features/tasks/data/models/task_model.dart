@@ -8,8 +8,7 @@ class TaskModel with _$TaskModel {
   const factory TaskModel({
     int? id,
     required String title,
-    required String description,
-    @Default(false) bool completed,
+    required String body,
   }) = _TaskModel;
   
   factory TaskModel.fromJson(Map<String, dynamic> json) =>

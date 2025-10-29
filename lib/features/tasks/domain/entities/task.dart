@@ -7,7 +7,6 @@ class Task with _$Task {
   const factory Task({
     int? id,
     required String title,
-    required String description,
-    @Default(false) bool completed,
+    required String body,
   }) = _Task;
 }

@@ -15,15 +15,13 @@ class TasksRepositoryImpl implements TasksRepository {
       final taskModel = await _remoteDataSource.createTask(
         TaskModel(
           title: task.title,
-          description: task.description,
-          completed: task.completed,
+          body: task.body,
         ),
       );
       return Task(
         id: taskModel.id,
         title: taskModel.title,
-        description: taskModel.description,
-        completed: taskModel.completed,
+        body: taskModel.body,
       );
     } on NetworkException {
       rethrow;
@@ -39,13 +37,32 @@ class TasksRepositoryImpl implements TasksRepository {
       return Task(
         id: taskModel.id,
         title: taskModel.title,
-        description: taskModel.description,
-        completed: taskModel.completed,
+        body: taskModel.body,
       );
     } on NetworkException {
       rethrow;
     } catch (e) {
       throw NetworkException('Failed to fetch task: $e');
+    }
+  }
+
+  @override
+  Future<List<Task>> getAllTasks() async {
+    try {
+      final taskModels = await _remoteDataSource.getAllTasks();
+      return taskModels
+          .map(
+            (taskModel) => Task(
+              id: taskModel.id,
+              title: taskModel.title,
+              body: taskModel.body,
+            ),
+          )
+          .toList();
+    } on NetworkException {
+      rethrow;
+    } catch (e) {
+      throw NetworkException('Failed to fetch tasks: $e');
     }
   }
 }

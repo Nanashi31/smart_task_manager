@@ -19,8 +19,7 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$Task {
   int? get id => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
-  bool get completed => throw _privateConstructorUsedError;
+  String get body => throw _privateConstructorUsedError;
 
   /// Create a copy of Task
   /// with the given fields replaced by the non-null parameter values.
@@ -33,7 +32,7 @@ abstract class $TaskCopyWith<$Res> {
   factory $TaskCopyWith(Task value, $Res Function(Task) then) =
       _$TaskCopyWithImpl<$Res, Task>;
   @useResult
-  $Res call({int? id, String title, String description, bool completed});
+  $Res call({int? id, String title, String body});
 }
 
 /// @nodoc
@@ -50,12 +49,7 @@ class _$TaskCopyWithImpl<$Res, $Val extends Task>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = freezed,
-    Object? title = null,
-    Object? description = null,
-    Object? completed = null,
-  }) {
+  $Res call({Object? id = freezed, Object? title = null, Object? body = null}) {
     return _then(
       _value.copyWith(
             id: freezed == id
@@ -66,14 +60,10 @@ class _$TaskCopyWithImpl<$Res, $Val extends Task>
                 ? _value.title
                 : title // ignore: cast_nullable_to_non_nullable
                       as String,
-            description: null == description
-                ? _value.description
-                : description // ignore: cast_nullable_to_non_nullable
+            body: null == body
+                ? _value.body
+                : body // ignore: cast_nullable_to_non_nullable
                       as String,
-            completed: null == completed
-                ? _value.completed
-                : completed // ignore: cast_nullable_to_non_nullable
-                      as bool,
           )
           as $Val,
     );
@@ -88,7 +78,7 @@ abstract class _$$TaskImplCopyWith<$Res> implements $TaskCopyWith<$Res> {
   ) = __$$TaskImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int? id, String title, String description, bool completed});
+  $Res call({int? id, String title, String body});
 }
 
 /// @nodoc
@@ -102,12 +92,7 @@ class __$$TaskImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = freezed,
-    Object? title = null,
-    Object? description = null,
-    Object? completed = null,
-  }) {
+  $Res call({Object? id = freezed, Object? title = null, Object? body = null}) {
     return _then(
       _$TaskImpl(
         id: freezed == id
@@ -118,14 +103,10 @@ class __$$TaskImplCopyWithImpl<$Res>
             ? _value.title
             : title // ignore: cast_nullable_to_non_nullable
                   as String,
-        description: null == description
-            ? _value.description
-            : description // ignore: cast_nullable_to_non_nullable
+        body: null == body
+            ? _value.body
+            : body // ignore: cast_nullable_to_non_nullable
                   as String,
-        completed: null == completed
-            ? _value.completed
-            : completed // ignore: cast_nullable_to_non_nullable
-                  as bool,
       ),
     );
   }
@@ -134,26 +115,18 @@ class __$$TaskImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$TaskImpl implements _Task {
-  const _$TaskImpl({
-    this.id,
-    required this.title,
-    required this.description,
-    this.completed = false,
-  });
+  const _$TaskImpl({this.id, required this.title, required this.body});
 
   @override
   final int? id;
   @override
   final String title;
   @override
-  final String description;
-  @override
-  @JsonKey()
-  final bool completed;
+  final String body;
 
   @override
   String toString() {
-    return 'Task(id: $id, title: $title, description: $description, completed: $completed)';
+    return 'Task(id: $id, title: $title, body: $body)';
   }
 
   @override
@@ -163,15 +136,11 @@ class _$TaskImpl implements _Task {
             other is _$TaskImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.title, title) || other.title == title) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.completed, completed) ||
-                other.completed == completed));
+            (identical(other.body, body) || other.body == body));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, title, description, completed);
+  int get hashCode => Object.hash(runtimeType, id, title, body);
 
   /// Create a copy of Task
   /// with the given fields replaced by the non-null parameter values.
@@ -186,8 +155,7 @@ abstract class _Task implements Task {
   const factory _Task({
     final int? id,
     required final String title,
-    required final String description,
-    final bool completed,
+    required final String body,
   }) = _$TaskImpl;
 
   @override
@@ -195,9 +163,7 @@ abstract class _Task implements Task {
   @override
   String get title;
   @override
-  String get description;
-  @override
-  bool get completed;
+  String get body;
 
   /// Create a copy of Task
   /// with the given fields replaced by the non-null parameter values.
