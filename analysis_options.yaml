@@ -1,7 +1,7 @@
-include: package:very_good_analysis/analysis_options.yaml
-analyzer:
-  exclude:
-    - lib/l10n/gen/*
+include: package:flutter_lints/flutter.yaml
+
 linter:
   rules:
-    public_member_api_docs: false
+    # Add additional lint rules here:
+    # avoid_print: false
+    # prefer_single_quotes: true

@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:smart_task_manager/counter/counter.dart';
-import 'package:smart_task_manager/l10n/l10n.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -9,14 +7,14 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
-        appBarTheme: AppBarTheme(
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF13B9FF)),
+        colorScheme: ColorScheme.fromSwatch(
+          primarySwatch: Colors.blue,
+        ).copyWith(
+          secondary: const Color(0xFF13B9FF),
         ),
-        useMaterial3: true,
       ),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: const CounterPage(),
+      home: const Placeholder(),
     );
   }
 }

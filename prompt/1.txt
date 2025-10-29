@@ -1,0 +1,48 @@
+## 2.2 Directory Structure
+
+Create this structure in your **`lib/`** folder:
+
+`textlib/
+├── core/
+│   ├── network/
+│   │   ├── dio_client.dart
+│   │   └── network_exceptions.dart
+│   ├── constants/
+│   │   └── api_constants.dart
+│   └── utils/
+│       └── result.dart
+├── features/
+│   └── tasks/
+│       ├── data/
+│       │   ├── models/
+│       │   │   └── task_model.dart
+│       │   ├── datasources/
+│       │   │   └── tasks_remote_datasource.dart
+│       │   └── repositories/
+│       │       └── tasks_repository_impl.dart
+│       ├── domain/
+│       │   ├── entities/
+│       │   │   └── task.dart
+│       │   ├── repositories/
+│       │   │   └── tasks_repository.dart
+│       │   └── usecases/
+│       │       ├── create_task.dart
+│       │       └── get_task_details.dart
+│       └── presentation/
+│           ├── pages/
+│           │   ├── create_task_page.dart
+│           │   └── task_details_page.dart
+│           ├── widgets/
+│           │   ├── task_form.dart
+│           │   └── task_card.dart
+│           └── providers/
+│               └── tasks_provider.dart
+└── main.dart`
+
+**Key Folders**:
+
+- **core/**: Shared utilities used across features
+- **features/tasks/**: Everything related to tasks in one place
+    - **data/**: How we get/send data (API calls, models)
+    - **domain/**: Business logic (what a task *is*, what operations we can perform)
+    - **presentation/**: UI components (what users see)

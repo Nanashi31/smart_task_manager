@@ -1,0 +1,6 @@
+"I'm implementing a GET request to fetch task details by ID from JSONPlaceholder API using Dio. 
+I've already set up my DioClient with base URL and interceptors. 
+Can you explain:
+1. How to handle the case where taskId doesn't exist (404)?
+2. What response status codes should I expect for success/failure?
+3. Where in my architecture should I convert the JSON response to my Task model?"

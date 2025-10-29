@@ -1,0 +1,128 @@
+## Phase 4: API Integration – Practical Implementation
+
+## 4.1 Defining the Task Model
+
+**File**: **`lib/features/tasks/data/models/task_model.dart`**
+
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'task_model.freezed.dart';
+part 'task_model.g.dart';
+
+@freezed
+class TaskModel with _$TaskModel {
+  const factory TaskModel({
+    int? id,
+    required String title,
+    required String description,
+    @Default(false) bool completed,
+  }) = _TaskModel;
+  
+  factory TaskModel.fromJson(Map<String, dynamic> json) =>
+      _$TaskModelFromJson(json);
+}
+
+Run: **`flutter pub run build_runner build --delete-conflicting-outputs`**
+
+## 4.2 Data Source (API Calls)
+
+**File**: **`lib/features/tasks/data/datasources/tasks_remote_datasource.dart`**
+
+import 'package:dio/dio.dart';
+import '../../../../core/network/dio_client.dart';
+import '../models/task_model.dart';
+
+class TasksRemoteDataSource {
+  final DioClient _dioClient;
+  
+  TasksRemoteDataSource(this._dioClient);
+  
+  // POST: Create a new task
+  Future<TaskModel> createTask(TaskModel task) async {
+    final response = await _dioClient.post(
+      '/posts', // JSONPlaceholder endpoint
+      data: task.toJson(),
+    );
+    return TaskModel.fromJson(response.data);
+  }
+  
+  // GET: Fetch task details
+  Future<TaskModel> getTaskDetails(int taskId) async {
+    final response = await _dioClient.get('/posts/$taskId');
+    return TaskModel.fromJson(response.data);
+  }
+  
+  // GET: Fetch all tasks
+  Future<List<TaskModel>> getAllTasks() async {
+    final response = await _dioClient.get('/posts');
+    return (response.data as List)
+        .map((json) => TaskModel.fromJson(json))
+        .toList();
+  }
+}
+
+**Using JSONPlaceholder API**:
+
+JSONPlaceholder is a free fake REST API perfect for learning. It provides realistic endpoints without requiring backend setup.
+
+**Key Endpoints**:
+
+- **`POST /posts`** → Create a task (returns task with ID)
+- **`GET /posts/{id}`** → Retrieve specific task
+- **`GET /posts`** → Retrieve all tasks
+
+## 4.3 Repository Pattern
+
+**File**: **`lib/features/tasks/data/repositories/tasks_repository_impl.dart`**
+
+import '../../domain/entities/task.dart';
+import '../../domain/repositories/tasks_repository.dart';
+import '../datasources/tasks_remote_datasource.dart';
+import '../../../../core/network/network_exceptions.dart';
+
+class TasksRepositoryImpl implements TasksRepository {
+  final TasksRemoteDataSource _remoteDataSource;
+  
+  TasksRepositoryImpl(this._remoteDataSource);
+  
+  @override
+  Future<Task> createTask(Task task) async {
+    try {
+      final taskModel = await _remoteDataSource.createTask(
+        TaskModel(
+          title: task.title,
+          description: task.description,
+          completed: task.completed,
+        ),
+      );
+      return Task(
+        id: taskModel.id,
+        title: taskModel.title,
+        description: taskModel.description,
+        completed: taskModel.completed,
+      );
+    } on NetworkException {
+      rethrow;
+    } catch (e) {
+      throw NetworkException('Failed to create task: $e');
+    }
+  }
+  
+  @override
+  Future<Task> getTaskDetails(int taskId) async {
+    try {
+      final taskModel = await _remoteDataSource.getTaskDetails(taskId);
+      return Task(
+        id: taskModel.id,
+        title: taskModel.title,
+        description: taskModel.description,
+        completed: taskModel.completed,
+      );
+    } on NetworkException {
+      rethrow;
+    } catch (e) {
+      throw NetworkException('Failed to fetch task: $e');
+    }
+  }
+}
+
