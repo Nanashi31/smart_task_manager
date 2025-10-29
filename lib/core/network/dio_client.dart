@@ -56,4 +56,24 @@ class DioClient {
       throw NetworkException.fromDioError(e);
     }
   }
+
+  // DELETE request
+  Future<Response> delete(String path) async {
+    try {
+      final response = await _dio.delete(path);
+      return response;
+    } on DioException catch (e) {
+      throw NetworkException.fromDioError(e);
+    }
+  }
+
+  // PUT request
+  Future<Response> put(String path, {required Map<String, dynamic> data}) async {
+    try {
+      final response = await _dio.put(path, data: data);
+      return response;
+    } on DioException catch (e) {
+      throw NetworkException.fromDioError(e);
+    }
+  }
 }

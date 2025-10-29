@@ -1,6 +1,16 @@
-"I'm implementing a GET request to fetch task details by ID from JSONPlaceholder API using Dio. 
-I've already set up my DioClient with base URL and interceptors. 
-Can you explain:
-1. How to handle the case where taskId doesn't exist (404)?
-2. What response status codes should I expect for success/failure?
-3. Where in my architecture should I convert the JSON response to my Task model?"
+## Search Functionality: Filter Tasks by Title
+
+### Task
+
+Implement a search bar that allows users to filter tasks by title. This will help users quickly find tasks based on keywords.
+
+### Requirements
+- **UI Changes**: Add a search bar at the top of the task list screen.
+- **Functionality**: When the user types a keyword, filter the displayed tasks based on the title that matches the search term.
+- **Backend**: Optionally, the search could be performed on the backend (using a GET request with query parameters), or locally in the app.
+- **Performance**: Ensure that the filtering is efficient, especially for larger task lists.
+
+### Learning Goals
+- Learn how to implement search and filtering functionality in Flutter.
+- Understand how to manage and update the state of a filtered list.
+- Gain experience in improving user experience with fast search capabilities.

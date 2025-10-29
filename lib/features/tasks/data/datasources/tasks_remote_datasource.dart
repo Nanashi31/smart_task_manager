@@ -28,4 +28,18 @@ class TasksRemoteDataSource {
         .map((json) => TaskModel.fromJson(json))
         .toList();
   }
+
+  // DELETE: Delete a task
+  Future<void> deleteTask(int taskId) async {
+    await _dioClient.delete('/posts/$taskId');
+  }
+
+  // PUT: Update a task
+  Future<TaskModel> updateTask(TaskModel task) async {
+    final response = await _dioClient.put(
+      '/posts/${task.id}',
+      data: task.toJson(),
+    );
+    return TaskModel.fromJson(response.data);
+  }
 }

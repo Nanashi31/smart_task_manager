@@ -42,6 +42,28 @@ class TasksNotifier extends StateNotifier<AsyncValue<List<Task>>> {
       state = AsyncValue.error(e, st);
     }
   }
+
+  Future<void> deleteTask(int taskId) async {
+    try {
+      await _tasksRepository.deleteTask(taskId);
+      state = AsyncValue.data(
+        state.value!.where((task) => task.id != taskId).toList(),
+      );
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+    }
+  }
+
+  Future<void> updateTask(Task updatedTask) async {
+    try {
+      final returnedTask = await _tasksRepository.updateTask(updatedTask);
+      state = AsyncValue.data(
+        state.value!.map((task) => task.id == returnedTask.id ? returnedTask : task).toList(),
+      );
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+    }
+  }
 }
 
 final tasksProvider = StateNotifierProvider<TasksNotifier, AsyncValue<List<Task>>>((ref) {

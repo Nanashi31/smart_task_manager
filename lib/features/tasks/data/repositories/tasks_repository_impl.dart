@@ -65,4 +65,37 @@ class TasksRepositoryImpl implements TasksRepository {
       throw NetworkException('Failed to fetch tasks: $e');
     }
   }
+
+  @override
+  Future<void> deleteTask(int taskId) async {
+    try {
+      await _remoteDataSource.deleteTask(taskId);
+    } on NetworkException {
+      rethrow;
+    } catch (e) {
+      throw NetworkException('Failed to delete task: $e');
+    }
+  }
+
+  @override
+  Future<Task> updateTask(Task task) async {
+    try {
+      final taskModel = await _remoteDataSource.updateTask(
+        TaskModel(
+          id: task.id,
+          title: task.title,
+          body: task.body,
+        ),
+      );
+      return Task(
+        id: taskModel.id,
+        title: taskModel.title,
+        body: taskModel.body,
+      );
+    } on NetworkException {
+      rethrow;
+    } catch (e) {
+      throw NetworkException('Failed to update task: $e');
+    }
+  }
 }
